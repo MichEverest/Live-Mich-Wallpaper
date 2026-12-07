@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "live-mich-wallpaper"
+version = "1.0.0"
+description = "Videos como fondo de escritorio animado para Linux Mint (Cinnamon, X11)"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "MichEverest" }]
+classifiers = [
+    "Environment :: X11 Applications :: GTK",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Desktop Environment",
+]
+
+[project.scripts]
+live-mich-wallpaper = "live_mich_wallpaper.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+live_mich_wallpaper = ["assets/icons/hicolor/*/apps/*.png"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "N", "RUF", "PTH"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["live_mich_wallpaper"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
